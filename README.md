@@ -20,25 +20,25 @@
 
 I'm **Nebulaaaaaaa**. My interests lie in mathematics, philosophy, and artificial intelligence. My major is Chinese Language and Literature.
 
-I like pushing intuition to places wherewhere it can be tested.
+I like pushing intuition to places where it can be tested.
 
 ## Stats
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Sam-0712&show_icons=true&include_all_commits=true&rank_icon=github&hide_border=true&title_color=A5B4FC&icon_color=C4B5FD&text_color=CBD5E1&bg_color=0D1117">
-    <img src="https://github-readme-stats.vercel.app/api?username=Sam-0712&show_icons=true&include_all_commits=true&rank_icon=github&hide_border=true&title_color=4338CA&icon_color=7C3AED&text_color=334155&bg_color=FFFFFF" alt="GitHub stats" height="180">
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg">
+    <img src="./profile/stats-light.svg" alt="GitHub stats" height="180">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Sam-0712&layout=compact&langs_count=6&hide_border=true&title_color=A5B4FC&text_color=CBD5E1&bg_color=0D1117">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Sam-0712&layout=compact&langs_count=6&hide_border=true&title_color=4338CA&text_color=334155&bg_color=FFFFFF" alt="Top languages" height="180">
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg">
+    <img src="./profile/top-langs-light.svg" alt="Top languages" height="180">
   </picture>
 </div>
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Sam-0712&hide_border=true&background=0D1117&stroke=1E293B&ring=A78BFA&fire=FBBF24&currStreakNum=F1F5F9&currStreakLabel=A5B4FC&sideNums=CBD5E1&sideLabels=94A3B8&dates=64748B">
-    <img src="https://streak-stats.demolab.com?user=Sam-0712&hide_border=true&background=FFFFFF&stroke=E2E8F0&ring=7C3AED&fire=F59E0B&currStreakNum=1E293B&currStreakLabel=4338CA&sideNums=334155&sideLabels=64748B&dates=94A3B8" alt="GitHub streak" height="180">
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/streak-dark.svg">
+    <img src="./profile/streak-light.svg" alt="GitHub streak" height="180">
   </picture>
 </div>
 

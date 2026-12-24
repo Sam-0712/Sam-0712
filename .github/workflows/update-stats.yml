@@ -1,0 +1,88 @@
+name: Update README cards
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # Daily at 03:17 UTC, off the top of the hour to avoid queue delays
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-readme-cards
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stats (dark)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=Sam-0712&show_icons=true&rank_icon=github&hide_border=true&title_color=A5B4FC&icon_color=C4B5FD&text_color=CBD5E1&bg_color=0D1117
+          path: profile/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Stats (light)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=Sam-0712&show_icons=true&rank_icon=github&hide_border=true&title_color=4338CA&icon_color=7C3AED&text_color=334155&bg_color=FFFFFF
+          path: profile/stats-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Top languages (dark)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=Sam-0712&layout=compact&langs_count=6&hide_border=true&title_color=A5B4FC&text_color=CBD5E1&bg_color=0D1117
+          path: profile/top-langs-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Top languages (light)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=Sam-0712&layout=compact&langs_count=6&hide_border=true&title_color=4338CA&text_color=334155&bg_color=FFFFFF
+          path: profile/top-langs-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Streak (dark)
+        uses: DenverCoder1/github-readme-streak-stats@v1
+        with:
+          options: user=Sam-0712&hide_border=true&background=0D1117&stroke=1E293B&ring=A78BFA&fire=FBBF24&currStreakNum=F1F5F9&currStreakLabel=A5B4FC&sideNums=CBD5E1&sideLabels=94A3B8&dates=64748B
+          path: profile/streak-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Streak (light)
+        uses: DenverCoder1/github-readme-streak-stats@v1
+        with:
+          options: user=Sam-0712&hide_border=true&background=FFFFFF&stroke=E2E8F0&ring=7C3AED&fire=F59E0B&currStreakNum=1E293B&currStreakLabel=4338CA&sideNums=334155&sideLabels=64748B&dates=94A3B8
+          path: profile/streak-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Guard against error cards
+        run: |
+          if grep -iEl "Something went wrong|Could not fetch|Maximum retries|rate limit" profile/*.svg; then
+            echo "::error::A generated SVG contains an error card; aborting to keep last good version."
+            exit 1
+          fi
+
+      - name: Commit only if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Update README stats cards"
+            git push
+          fi
